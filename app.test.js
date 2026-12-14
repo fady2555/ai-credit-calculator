@@ -1,0 +1,13 @@
+'use strict';
+const assert = require('node:assert/strict');
+const {estimate,csvCell} = require('./app.js');
+const sample = [{seconds:5,attempts:3,rate:.20},{seconds:4,attempts:2,rate:.20}];
+assert.deepEqual(estimate(sample,0,15),{generation:4.60,seconds:9,total:5.29,per:.59});
+assert.deepEqual(estimate([],20,10),{generation:0,seconds:0,total:22,per:null});
+assert.deepEqual(estimate([{seconds:10,attempts:3,rate:.2}],5,10),{generation:6,seconds:10,total:12.1,per:1.21});
+assert.throws(()=>estimate([{seconds:3,attempts:1.5,rate:.2}],0,15),RangeError);
+assert.throws(()=>estimate([{seconds:0,attempts:1,rate:.2}],0,15),RangeError);
+assert.throws(()=>estimate([],0,101),RangeError);
+assert.equal(csvCell('=SUM(1)'), "\"'=SUM(1)\"");
+assert.equal(csvCell('Cut "A"'), '"Cut ""A"""');
+console.log('8 checks passed.');
